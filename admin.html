@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dizgo — Painel do administrador</title>
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F1B2E;--mut:#625D86;--line:#E7E3FA;--bg:#F6F4FF;--p:#2E2A8C;--acc:#FF7A1A;--ok:#15803D;--okb:#E7F7EC;--bad:#C0362C;--badb:#FDECEA;--warn:#9A5A14;--warnb:#FFF4E5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+button,input,select,textarea{font:inherit}
+a{color:var(--p)}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(46,42,140,.08)}
+.lcard img{height:44px}
+.lcard h1{font-size:26px;margin:18px 0 4px;font-weight:900}
+.in{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 13px;margin:6px 0;background:#fff;color:var(--ink)}
+.in:focus{outline:none;border-color:var(--p)}
+.btn{border:0;background:var(--p);color:#fff;font-weight:800;border-radius:12px;padding:11px 18px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5;cursor:default}
+.btn.g{background:#fff;color:var(--p);border:2px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn.red{background:var(--bad)}
+.lnk{background:none;border:0;color:var(--p);font-weight:800;cursor:pointer;padding:6px 0}
+.msg{font-weight:700;font-size:14px;margin:8px 0;min-height:1em}.msg.e{color:var(--bad)}.msg.o{color:var(--ok)}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:var(--ink);color:#C9C6D8;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.side img{height:38px;margin:0 8px 18px;align-self:flex-start;background:#fff;border-radius:10px;padding:4px 8px}
+.side button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;font-weight:800;color:#C9C6D8}
+.side button.on{background:rgba(255,255,255,.12);color:#fff}
+.side button:hover{color:#fff}
+.side .who{margin-top:auto;font-size:12px;padding:8px 12px;word-break:break-all}
+main{padding:28px 32px 60px;min-width:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:28px;font-weight:900}
+.top p{margin:4px 0 0;color:var(--mut);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi span{display:block;font-size:13px;font-weight:800;color:var(--mut)}
+.kpi b{display:block;font-size:26px;font-weight:900;margin:4px 0 2px}
+.kpi small{font-size:12px;font-weight:700;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:18px;font-weight:900}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px}
+.grid2 .card{margin-bottom:0}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:18px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bars i{display:block;width:100%;max-width:38px;background:var(--p);border-radius:7px 7px 3px 3px;min-height:2px}
+.bars.o i{background:var(--acc)}.bars.g i{background:var(--ok)}
+.bars em{font-style:normal;font-size:11px;font-weight:800;color:var(--ink);margin-bottom:3px;white-space:nowrap}
+.bars span{font-size:11px;font-weight:800;color:var(--mut);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:800;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#FBFAFF}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-ok{background:var(--okb);color:var(--ok)}.p-bad{background:var(--badb);color:var(--bad)}.p-warn{background:var(--warnb);color:var(--warn)}.p-mut{background:#EFEDF8;color:var(--mut)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 14px;align-items:end}
+.form label{display:block;font-size:12px;font-weight:800;color:var(--mut)}
+.form .in{margin:4px 0 0}
+.note{font-size:13px;font-weight:700;color:var(--mut);line-height:1.45}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;font-weight:800;color:var(--mut);padding:6px 12px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--p);color:#fff}
+.ov{position:fixed;inset:0;background:rgba(31,27,46,.45);display:grid;place-items:center;padding:24px;z-index:9}
+.mdl{background:#fff;border-radius:20px;padding:24px;width:100%;max-width:860px;max-height:88vh;overflow:auto}
+.mdl h2{margin:0 0 6px;font-size:22px;font-weight:900}
+.mob{display:none;background:var(--warnb);color:var(--warn);font-weight:800;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.side img,.side .who{display:none}.mob{display:block}main{padding:18px}}
+.load{padding:60px;text-align:center;font-weight:800;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Painel do administrador do Dizgo.
+   Lê os dados do Firebase (projeto dizgo-d67a4) com a conta do administrador.
+   O acesso é liberado pelas regras do Firestore só para e-mails de administrador confirmados. */
+const FB={key:'AIzaSyA6eo2RqjxwODH0vP_yCjX4u0SmB_fab0U',pid:'dizgo-d67a4'};
+const ADMINS=['admin@kidsbill.com.br'];
+const DAY=864e5,TRIAL=7*DAY;
+const PLANOS={ind_mensal:{n:'Individual mensal',v:14.90,m:1},ind_anual:{n:'Individual anual',v:119.90,m:12},fam_mensal:{n:'Família mensal',v:19.90,m:1},fam_anual:{n:'Família anual',v:149.90,m:12}};
+const FSB=`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=v=>(v||0).toLocaleString('pt-BR');
+const dt=t=>t?new Date(t).toLocaleDateString('pt-BR'):'—';
+const MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const mlabel=k=>MN[+k.slice(5)-1]+'/'+k.slice(2,4);
+function addMonths(t,m){const d=new Date(t);d.setMonth(d.getMonth()+m);return d.getTime()}
+function monthStart(off){const d=new Date();d.setDate(1);d.setHours(0,0,0,0);d.setMonth(d.getMonth()+off);return d.getTime()}
+function maskEmail(e){e=String(e||'');const [u,d]=e.split('@');if(!d)return e;return (u.slice(0,2)+'•••')+'@'+d}
+
+/* ---------- autenticação ---------- */
+let A=null;try{A=JSON.parse(localStorage.getItem('dz_admin')||'null')}catch(_){}
+function aSave(){try{A?localStorage.setItem('dz_admin',JSON.stringify(A)):localStorage.removeItem('dz_admin')}catch(_){}}
+const ERR={EMAIL_NOT_FOUND:'E-mail ou senha incorretos.',INVALID_PASSWORD:'E-mail ou senha incorretos.',INVALID_LOGIN_CREDENTIALS:'E-mail ou senha incorretos.',EMAIL_EXISTS:'Este e-mail já tem conta. Use "Entrar" ou "Esqueci a senha".',WEAK_PASSWORD:'A senha precisa ter pelo menos 6 caracteres.',TOO_MANY_ATTEMPTS_TRY_LATER:'Muitas tentativas. Espere um pouco.',NET:'Sem conexão com a internet.'};
+const emsg=e=>{const c=String(e&&e.message||e).split(' ')[0].split(':')[0];return ERR[c]||('Não deu certo ('+c+').')};
+async function idt(path,body){let r;try{r=await fetch('https://identitytoolkit.googleapis.com/v1/'+path+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':'pt-BR'},body:JSON.stringify(body)})}catch(e){throw new Error('NET')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'ERR');return j}
+function aSet(j,email){A={uid:j.localId||j.user_id,email:(email||j.email||(A&&A.email)||'').toLowerCase(),tok:j.idToken||j.id_token,ref:j.refreshToken||j.refresh_token,exp:Date.now()+((+(j.expiresIn||j.expires_in)||3600)-120)*1000};aSave()}
+async function tok(force){if(!A)throw new Error('NOAUTH');if(!force&&Date.now()<A.exp)return A.tok;let r;try{r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(A.ref)})}catch(e){throw new Error('NET')}const j=await r.json().catch(()=>({}));if(!r.ok){A=null;aSave();throw new Error('SESSAO')}aSet(j);return A.tok}
+async function verified(){const t=await tok(true);const j=await idt('accounts:lookup',{idToken:t});return !!(j.users&&j.users[0]&&j.users[0].emailVerified)}
+
+/* ---------- Firestore ---------- */
+function fsv(v){if(typeof v==='boolean')return {booleanValue:v};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};return {stringValue:String(v==null?'':v)}}
+function fsr(x){if(!x)return undefined;if('stringValue' in x)return x.stringValue;if('integerValue' in x)return +x.integerValue;if('doubleValue' in x)return +x.doubleValue;if('booleanValue' in x)return x.booleanValue;if('timestampValue' in x)return Date.parse(x.timestampValue);if('nullValue' in x)return null;return undefined}
+function fsDoc(d){const o={id:d.name.split('/').pop(),criado:Date.parse(d.createTime),alterado:Date.parse(d.updateTime)};Object.entries(d.fields||{}).forEach(([k,v])=>o[k]=fsr(v));return o}
+async function H(){return {Authorization:'Bearer '+await tok(),'Content-Type':'application/json'}}
+async function fsList(col,mask){const out=[];let pt='';for(let i=0;i<200;i++){const q=['pageSize=300'].concat((mask||[]).map(m=>'mask.fieldPaths='+m));if(pt)q.push('pageToken='+encodeURIComponent(pt));const r=await fetch(FSB+'/'+col+'?'+q.join('&'),{headers:await H()});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===403?'SEM_PERMISSAO':((j.error&&j.error.status)||'ERR'));(j.documents||[]).forEach(d=>out.push(fsDoc(d)));if(!j.nextPageToken)break;pt=j.nextPageToken}return out}
+async function fsPatch(path,o){const fields={};Object.keys(o).forEach(k=>fields[k]=fsv(o[k]));const r=await fetch(FSB+'/'+path+'?'+Object.keys(o).map(k=>'updateMask.fieldPaths='+k).join('&'),{method:'PATCH',headers:await H(),body:JSON.stringify({fields})});if(!r.ok)throw new Error(r.status===403?'SEM_PERMISSAO':'ERR')}
+async function fsAdd(col,o){const fields={};Object.keys(o).forEach(k=>fields[k]=fsv(o[k]));const r=await fetch(FSB+'/'+col,{method:'POST',headers:await H(),body:JSON.stringify({fields})});if(!r.ok)throw new Error(r.status===403?'SEM_PERMISSAO':'ERR')}
+async function fsDel(path){const r=await fetch(FSB+'/'+path,{method:'DELETE',headers:await H()});if(!r.ok)throw new Error('ERR')}
+
+/* ---------- estado ---------- */
+let V={tab:'ind',fee:.15,per:'todo',q:'',busy:false,err:'',lmode:'login',lmsg:'',lok:'',unver:false};
+let D=null;
+const UMASK=['email','upd','cupom','cupomEm','premium','plano','assinouEm','ultimaCompra','verificado','canceladoEm','cortesiaAte','cortesiaFam','cortesiaCod'];
+async function load(){V.busy=true;V.err='';render();try{
+  const [users,cupons,parceiros,resgates,pagamentos]=await Promise.all([fsList('users',UMASK),fsList('cupons'),fsList('parceiros'),fsList('resgates'),fsList('pagamentos')]);
+  D={users:users.map(enrich),cupons,parceiros,resgates,pagamentos,at:Date.now()};
+ }catch(e){V.err=e.message==='SEM_PERMISSAO'?'Sem permissão para ler os dados. Confira se este e-mail é de administrador e se foi confirmado.':e.message==='SESSAO'?'Sua sessão expirou. Entre de novo.':'Não foi possível carregar os dados ('+esc(e.message)+').';if(e.message==='SESSAO')A=null}
+ V.busy=false;render()}
+
+/* status e cobranças estimadas de cada usuário */
+function enrich(u){const now=Date.now(),p=PLANOS[u.plano];u.sub=!!u.assinouEm;u.fimTeste=u.sub?u.assinouEm+TRIAL:0;
+ u.ativa=u.sub&&u.premium===true;u.cancel=u.sub&&u.premium===false;
+ u.status=!u.sub?'':u.ativa?(now<u.fimTeste?'teste':'ativa'):'cancelada';
+ u.cortAtiva=(u.cortesiaAte||0)>now;
+ u.cobr=[];if(u.sub&&p){const fim=u.ativa?now:(u.canceladoEm||u.verificado||u.fimTeste);let t=u.fimTeste,k=0;while(t<=fim&&k<600){u.cobr.push(t);t=addMonths(u.fimTeste,p.m*(++k))}}
+ u.pagante=u.cobr.length>0;u.receita=u.cobr.length*(p?p.v:0);
+ u.proxima=u.ativa&&p?(now<u.fimTeste?u.fimTeste:addMonths(u.fimTeste,p.m*u.cobr.length)):0;
+ return u}
+function periodo(){const n=Date.now();if(V.per==='mes')return [monthStart(0),n];if(V.per==='ant')return [monthStart(-1),monthStart(0)-1];if(V.per==='30')return [n-30*DAY,n];return [0,n]}
+function inP(t,[a,b]){return t&&t>=a&&t<=b}
+function receitaEm(u,[a,b]){const p=PLANOS[u.plano];return p?u.cobr.filter(t=>t>=a&&t<=b).length*p.v:0}
+
+/* ---------- telas ---------- */
+function render(){const r=$('#root');if(!A||V.unver){r.innerHTML=vLogin();return}
+ if(!D&&!V.busy&&!V.err){load();return}
+ const tabs=[['ind','📊 Indicadores'],['rec','🔁 Recorrência'],['rev','💰 Receita'],['cort','🎁 Cupons de cortesia'],['parc','🤝 Parceiros'],['usr','👥 Usuários']];
+ r.innerHTML=`<div class="app"><aside class="side"><img src="img/logo.png" alt="Dizgo">${tabs.map(([k,t])=>`<button class="${V.tab===k?'on':''}" onclick="V.tab='${k}';render()">${t}</button>`).join('')}<div class="who">${esc(A.email)}<br><button class="lnk" style="color:#fff" onclick="sair()">Sair</button></div></aside>
+ <main><div class="mob">Este painel foi feito para computador. No celular, algumas tabelas ficam apertadas.</div>${V.busy?'<div class="load">Carregando dados…</div>':V.err?`<div class="card"><p class="msg e">${V.err}</p><button class="btn" onclick="load()">Tentar de novo</button> <button class="btn g" onclick="sair()">Sair</button></div>`:({ind:vInd,rec:vRec,rev:vRev,cort:vCort,parc:vParc,usr:vUsr}[V.tab])()}</main></div><div id="ov"></div>`}
+function head(t,sub,extra){return `<div class="top"><div><h1>${t}</h1><p>${sub}</p></div><div class="row">${extra||''}<button class="btn g sm" onclick="load()">↻ Atualizar</button></div></div>`}
+function feeSeg(){return `<div class="seg" title="Taxa do Google Play sobre assinaturas">${[[0,'Bruto'],[.15,'− 15% Google'],[.30,'− 30% Google']].map(([v,t])=>`<button class="${V.fee===v?'on':''}" onclick="V.fee=${v};render()">${t}</button>`).join('')}</div>`}
+function perSeg(){return `<div class="seg">${[['todo','Todo o período'],['mes','Este mês'],['ant','Mês passado'],['30','Últimos 30 dias']].map(([v,t])=>`<button class="${V.per===v?'on':''}" onclick="V.per='${v}';render()">${t}</button>`).join('')}</div>`}
+const liq=v=>v*(1-V.fee);
+function bars(data,cls,fmt){const mx=Math.max(1,...data.map(d=>d[1]));return `<div class="bars ${cls||''}">${data.map(([k,v])=>`<div title="${mlabel(k)}: ${fmt?fmt(v):v}"><em>${v?(fmt?fmt(v):v):''}</em><i style="height:${Math.round(v/mx*100)}%"></i><span>${mlabel(k)}</span></div>`).join('')}</div>`}
+function last12(){const o=[];for(let i=11;i>=0;i--)o.push(mkey(monthStart(-i)));return o}
+function kpi(t,v,s){return `<div class="kpi"><span>${t}</span><b>${v}</b><small>${s||''}</small></div>`}
+function pill(u){return {teste:'<span class="pill p-warn">Em teste</span>',ativa:'<span class="pill p-ok">Ativa</span>',cancelada:'<span class="pill p-bad">Cancelada</span>'}[u.status]||(u.cortAtiva?'<span class="pill p-mut">Cortesia</span>':'<span class="pill p-mut">Grátis</span>')}
+
+function vInd(){const U=D.users,n=Date.now();
+ const novos=d=>U.filter(u=>u.criado>n-d*DAY).length,ativos7=U.filter(u=>(u.upd||u.alterado)>n-7*DAY).length;
+ const at=U.filter(u=>u.ativa),teste=at.filter(u=>u.status==='teste'),pag=at.filter(u=>u.status==='ativa');
+ const mrr=pag.reduce((s,u)=>{const p=PLANOS[u.plano];return s+(p?p.v/p.m:0)},0);
+ const canc30=U.filter(u=>u.cancel&&(u.canceladoEm||0)>n-30*DAY).length,churn=(pag.length+canc30)?canc30/(pag.length+canc30):0;
+ const subs=U.filter(u=>u.sub).length,conv=U.length?subs/U.length:0;
+ const recMes=U.reduce((s,u)=>s+receitaEm(u,[monthStart(0),n]),0),recTot=U.reduce((s,u)=>s+u.receita,0);
+ const cort=U.filter(u=>u.cortAtiva).length,parc=U.filter(u=>u.cupom).length;
+ const L=last12(),cad=L.map(k=>[k,U.filter(u=>mkey(u.criado)===k).length]),ns=L.map(k=>[k,U.filter(u=>u.sub&&mkey(u.assinouEm)===k).length]),rv=L.map(k=>[k,Math.round(liq(U.reduce((s,u)=>s+u.cobr.filter(t=>mkey(t)===k).length*(PLANOS[u.plano]?PLANOS[u.plano].v:0),0)))]);
+ const mix=Object.keys(PLANOS).map(k=>[k,at.filter(u=>u.plano===k).length]);
+ return head('Indicadores',`Atualizado em ${new Date(D.at).toLocaleString('pt-BR')}`,feeSeg())+`
+ <div class="kpis">${kpi('Cadastros',num(U.length),`+${novos(7)} em 7 dias · +${novos(30)} em 30 dias`)}${kpi('Usaram nos últimos 7 dias',num(ativos7),U.length?Math.round(ativos7/U.length*100)+'% dos cadastros':'')}${kpi('Assinantes ativos',num(at.length),`${pag.length} pagando · ${teste.length} em teste grátis`)}${kpi('Receita recorrente mensal (MRR)',brl(liq(mrr)),`ARR: ${brl(liq(mrr*12))}`)}${kpi('Receita estimada no mês',brl(liq(recMes)),`Acumulada: ${brl(liq(recTot))}`)}${kpi('Conversão em assinatura',Math.round(conv*1000)/10+'%',`${subs} de ${U.length} cadastros já assinaram`)}${kpi('Cancelamentos (30 dias)',num(canc30),`Churn: ${Math.round(churn*1000)/10}%`)}${kpi('Ticket médio mensal',brl(liq(pag.length?mrr/pag.length:0)),'por assinante pagante')}${kpi('Cortesias ativas',num(cort),`${D.cupons.filter(c=>c.tipo==='cortesia').length} cupons de cortesia`)}${kpi('Vieram por parceiros',num(parc),`${D.cupons.filter(c=>c.tipo==='parceiro').length} cupons de parceiro`)}</div>
+ <div class="grid2"><div class="card"><h2>Novos cadastros por mês</h2>${bars(cad)}</div><div class="card"><h2>Novas assinaturas por mês</h2>${bars(ns,'o')}</div><div class="card"><h2>Receita estimada por mês</h2>${bars(rv,'g',v=>'R$'+num(v))}</div><div class="card"><h2>Assinantes ativos por plano</h2><table><tbody>${mix.map(([k,v])=>`<tr><td>${PLANOS[k].n}</td><td class="n"><b>${v}</b></td><td class="n">${brl(PLANOS[k].v)}</td></tr>`).join('')}</tbody></table><p class="note">Os planos anuais entram no MRR divididos por 12.</p></div></div>
+ <p class="note" style="margin-top:18px">Os números de assinatura são registrados pelo app quando o cliente assina e cada vez que abre o app. A receita é uma estimativa a partir do plano e das datas (7 dias de teste grátis). O valor oficial, com impostos e reembolsos, fica no Google Play Console › Relatórios financeiros.</p>`}
+
+function vRec(){const U=D.users.filter(u=>u.sub).sort((a,b)=>(b.assinouEm||0)-(a.assinouEm||0)),n=Date.now();
+ const prox=U.filter(u=>u.proxima&&u.proxima<=n+30*DAY),valProx=prox.reduce((s,u)=>s+(PLANOS[u.plano]?PLANOS[u.plano].v:0),0);
+ const ren=U.filter(u=>u.cobr.length>1).length,ret=U.length?U.filter(u=>u.ativa).length/U.length:0;
+ return head('Recorrência','Quem assina, quando renova e quem cancelou',feeSeg())+`<div class="kpis">${kpi('Já assinaram',num(U.length),'desde o início')}${kpi('Continuam ativos',Math.round(ret*1000)/10+'%','retenção sobre todos que assinaram')}${kpi('Já renovaram pelo menos 1 vez',num(ren),'2 ou mais cobranças')}${kpi('Renovações nos próximos 30 dias',num(prox.length),brl(liq(valProx))+' previstos')}</div>
+ <div class="card"><h2>Assinantes</h2><div class="tw"><table><thead><tr><th>E-mail</th><th>Plano</th><th>Status</th><th>Assinou em</th><th>Fim do teste</th><th class="n">Cobranças</th><th class="n">Receita</th><th>Próxima cobrança</th><th>Última verificação</th><th>Cupom</th></tr></thead><tbody>${U.map(u=>`<tr><td>${esc(u.email)}</td><td>${PLANOS[u.plano]?PLANOS[u.plano].n:'—'}</td><td>${pill(u)}</td><td>${dt(u.assinouEm)}</td><td>${dt(u.fimTeste)}</td><td class="n">${u.cobr.length}</td><td class="n">${brl(liq(u.receita))}</td><td>${u.ativa?dt(u.proxima):(u.canceladoEm?'cancelou '+dt(u.canceladoEm):'—')}</td><td>${dt(u.verificado)}</td><td>${esc(u.cupom||'')}</td></tr>`).join('')||'<tr><td colspan="10" class="note">Nenhuma assinatura registrada ainda. Elas aparecem aqui a partir da versão 3.5.7 do app.</td></tr>'}</tbody></table></div></div>`}
+
+function vRev(){const U=D.users,L=last12().reverse();
+ const rows=L.map(k=>{let c=0,v=0;U.forEach(u=>{const p=PLANOS[u.plano];if(!p)return;const n=u.cobr.filter(t=>mkey(t)===k).length;c+=n;v+=n*p.v});return {k,c,v}});
+ const tot=rows.reduce((s,r)=>s+r.v,0),byPlan=Object.keys(PLANOS).map(k=>[k,U.filter(u=>u.plano===k).reduce((s,u)=>s+u.receita,0)]);
+ return head('Receita','Estimativa a partir das assinaturas registradas pelo app',feeSeg())+`<div class="kpis">${kpi('Últimos 12 meses (bruto)',brl(tot),'')}${kpi('Taxa do Google',brl(tot*V.fee),V.fee?Math.round(V.fee*100)+'% sobre o bruto':'sem desconto')}${kpi('Líquido estimado',brl(liq(tot)),'antes de impostos')}</div>
+ <div class="grid2"><div class="card"><h2>Por mês</h2><table><thead><tr><th>Mês</th><th class="n">Cobranças</th><th class="n">Bruto</th><th class="n">Taxa Google</th><th class="n">Líquido</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${mlabel(r.k)}</td><td class="n">${r.c}</td><td class="n">${brl(r.v)}</td><td class="n">${brl(r.v*V.fee)}</td><td class="n"><b>${brl(liq(r.v))}</b></td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h2>Por plano (desde o início)</h2><table><tbody>${byPlan.map(([k,v])=>`<tr><td>${PLANOS[k].n} · ${brl(PLANOS[k].v)}</td><td class="n"><b>${brl(liq(v))}</b></td></tr>`).join('')}</tbody></table><p class="note">No Google Play, a taxa é de 15% para assinaturas (e para o primeiro US$ 1 milhão por ano). Confira os valores oficiais em Play Console › Relatórios financeiros.</p></div></div>`}
+
+/* ----- cupons de cortesia ----- */
+function usos(c){return D.resgates.filter(r=>r.codigo===c).length}
+function vCort(){const C=D.cupons.filter(c=>c.tipo==='cortesia').sort((a,b)=>b.criado-a.criado);
+ return head('Cupons de cortesia','Dão Premium grátis por um tempo, sem passar pela Google Play')+`
+ <div class="card"><h2>Novo cupom de cortesia</h2><div class="form">
+ <div><label>Código</label><input id="c_cod" class="in" placeholder="EX.: ESCOLA30" style="text-transform:uppercase"></div>
+ <div><label>Dias de Premium</label><input id="c_dias" class="in" type="number" min="1" value="30"></div>
+ <div><label>Plano</label><select id="c_pl" class="in"><option value="ind">Individual (1 criança)</option><option value="fam">Família (até 5 crianças)</option></select></div>
+ <div><label>Limite de usos (0 = sem limite)</label><input id="c_max" class="in" type="number" min="0" value="0"></div>
+ <div><label>Vale até (opcional)</label><input id="c_val" class="in" type="date"></div>
+ <div><label>Observação</label><input id="c_obs" class="in" placeholder="Para quem é"></div>
+ <div><button class="btn" onclick="salvaCort()">Criar cupom</button></div></div><p id="c_msg" class="msg"></p>
+ <p class="note">A pessoa usa o cupom no app em Área dos pais › Cupom, com a conta do responsável. Cada conta usa o mesmo cupom uma vez só.</p></div>
+ <div class="card"><h2>Cupons criados</h2><div class="tw"><table><thead><tr><th>Código</th><th>Plano</th><th class="n">Dias</th><th class="n">Usos</th><th>Vale até</th><th>Status</th><th>Observação</th><th></th></tr></thead><tbody>${C.map(c=>{const u=usos(c.id),venc=c.validade&&c.validade<Date.now(),esg=c.max&&u>=c.max;return `<tr><td><b>${esc(c.id)}</b></td><td>${c.plano==='fam'?'Família':'Individual'}</td><td class="n">${c.dias||'—'}</td><td class="n">${u}${c.max?' / '+c.max:''}</td><td>${c.validade?dt(c.validade):'—'}</td><td>${c.ativo===false?'<span class="pill p-mut">Pausado</span>':venc?'<span class="pill p-bad">Vencido</span>':esg?'<span class="pill p-warn">Esgotado</span>':'<span class="pill p-ok">Ativo</span>'}</td><td>${esc(c.obs||'')}</td><td class="row"><button class="btn g sm" onclick="verResgates('${c.id}')">Quem usou</button><button class="btn g sm" onclick="togCup('${c.id}',${c.ativo===false})">${c.ativo===false?'Reativar':'Pausar'}</button></td></tr>`}).join('')||'<tr><td colspan="8" class="note">Nenhum cupom de cortesia ainda.</td></tr>'}</tbody></table></div></div>`}
+const codeOk=c=>/^[A-Z0-9_-]{3,30}$/.test(c);
+async function salvaCort(){const m=$('#c_msg'),cod=($('#c_cod').value||'').trim().toUpperCase(),dias=+$('#c_dias').value,max=+$('#c_max').value||0,val=$('#c_val').value;m.className='msg';
+ if(!codeOk(cod)){m.className='msg e';m.textContent='Use de 3 a 30 letras, números, _ ou - no código.';return}
+ if(!(dias>=1&&dias<=3650)){m.className='msg e';m.textContent='Dias deve ser entre 1 e 3650.';return}
+ if(D.cupons.some(c=>c.id===cod)){m.className='msg e';m.textContent='Já existe um cupom com esse código.';return}
+ m.textContent='Salvando…';try{const o={tipo:'cortesia',ativo:true,dias,plano:$('#c_pl').value,max,obs:$('#c_obs').value.trim().slice(0,120)};if(val)o.validade=new Date(val+'T23:59:59').getTime();await fsPatch('cupons/'+cod,o);m.className='msg o';m.textContent='Cupom '+cod+' criado.';await load()}catch(e){m.className='msg e';m.textContent='Não foi possível salvar ('+e.message+').'}}
+async function togCup(id,ativar){try{await fsPatch('cupons/'+id,{ativo:!!ativar});await load()}catch(e){alertBox('Não foi possível alterar o cupom.')}}
+function emailDe(uid){const u=D.users.find(x=>x.id===uid);return u?u.email:uid}
+function verResgates(c){const R=D.resgates.filter(r=>r.codigo===c).sort((a,b)=>(b.em||0)-(a.em||0));modalBox(`<h2>Quem usou ${esc(c)}</h2><p class="note">${R.length} uso(s)</p><table><thead><tr><th>Conta</th><th>Usou em</th><th class="n">Dias</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(emailDe(r.uid))}</td><td>${dt(r.em)}</td><td class="n">${r.dias||''}</td></tr>`).join('')||'<tr><td colspan="3" class="note">Ninguém usou ainda.</td></tr>'}</tbody></table>`)}
+
+/* ----- parceiros ----- */
+function parcCalc(code){const P=D.parceiros.find(p=>p.id===code)||{},per=periodo(),U=D.users.filter(u=>u.cupom===code);
+ const cad=U.filter(u=>inP(u.cupomEm||u.criado,per)),subs=U.filter(u=>u.sub&&inP(u.assinouEm,per)),pag=U.filter(u=>u.pagante&&inP(u.cobr[0],per));
+ const rec=U.reduce((s,u)=>s+receitaEm(u,per),0);
+ const com=cad.length*(P.porCadastro||0)+pag.length*(P.porAssinante||0)+rec*(P.pct||0)/100;
+ const comTot=U.length*(P.porCadastro||0)+U.filter(u=>u.pagante).length*(P.porAssinante||0)+U.reduce((s,u)=>s+u.receita,0)*(P.pct||0)/100;
+ const pago=D.pagamentos.filter(p=>p.codigo===code).reduce((s,p)=>s+(p.valor||0),0);
+ return {P,U,cad,subs,pag,rec,com,comTot,pago,saldo:comTot-pago}}
+function regra(P){const r=[];if(P.porCadastro)r.push(brl(P.porCadastro)+' por cadastro');if(P.porAssinante)r.push(brl(P.porAssinante)+' por assinante pagante');if(P.pct)r.push(String(P.pct).replace('.',',')+'% da receita');return r.join(' + ')||'sem regra definida'}
+function vParc(){const C=D.cupons.filter(c=>c.tipo==='parceiro').sort((a,b)=>b.criado-a.criado),L=C.map(c=>({c,x:parcCalc(c.id)}));
+ const tot=L.reduce((s,{x})=>s+x.saldo,0);
+ return head('Parceiros e influenciadores','Cadastros e assinaturas que vieram por cada cupom, e quanto pagar',perSeg())+`
+ <div class="kpis">${kpi('Cupons de parceiro',num(C.length),'')}${kpi('Cadastros no período',num(L.reduce((s,{x})=>s+x.cad.length,0)),'')}${kpi('Assinaram no período',num(L.reduce((s,{x})=>s+x.subs.length,0)),'')}${kpi('Comissão do período',brl(L.reduce((s,{x})=>s+x.com,0)),'')}${kpi('Saldo a pagar (total)',brl(tot),'comissão de todo o período menos pagamentos')}</div>
+ <div class="card"><h2>Parceiros</h2><div class="tw"><table><thead><tr><th>Cupom</th><th>Parceiro</th><th>Regra</th><th class="n">Cadastros</th><th class="n">Assinaram</th><th class="n">Pagantes</th><th class="n">Receita</th><th class="n">Comissão</th><th class="n">Pago</th><th class="n">Saldo</th><th></th></tr></thead><tbody>${L.map(({c,x})=>`<tr><td><b>${esc(c.id)}</b>${c.ativo===false?' <span class="pill p-mut">Pausado</span>':''}</td><td>${esc(x.P.nome||c.nome||'')}</td><td class="note">${regra(x.P)}</td><td class="n">${x.cad.length}</td><td class="n">${x.subs.length}</td><td class="n">${x.pag.length}</td><td class="n">${brl(x.rec)}</td><td class="n"><b>${brl(x.com)}</b></td><td class="n">${brl(x.pago)}</td><td class="n"><b style="color:${x.saldo>0.004?'var(--bad)':'var(--ok)'}">${brl(x.saldo)}</b></td><td class="row" style="flex-wrap:nowrap"><button class="btn g sm" onclick="detParc('${c.id}')">Detalhes</button><button class="btn sm" onclick="pagar('${c.id}')">Pagar</button><button class="btn g sm" onclick="formParc('${c.id}')">Editar</button></td></tr>`).join('')||'<tr><td colspan="11" class="note">Nenhum parceiro ainda. Crie o primeiro abaixo.</td></tr>'}</tbody></table></div><p class="note">Cadastros e assinaturas contam pela data em que aconteceram dentro do período escolhido. "Saldo" considera tudo desde o início menos os pagamentos registrados.</p></div>
+ <div class="card"><h2>Novo parceiro</h2>${parcForm({})}</div>`}
+function parcForm(P){const e=!!P.id;return `<div class="form">
+ <div><label>Cupom</label><input id="p_cod" class="in" placeholder="EX.: MARIA10" style="text-transform:uppercase" value="${esc(P.id||'')}" ${e?'disabled':''}></div>
+ <div><label>Nome do parceiro</label><input id="p_nome" class="in" value="${esc(P.nome||'')}"></div>
+ <div><label>Contato (e-mail, Instagram…)</label><input id="p_ct" class="in" value="${esc(P.contato||'')}"></div>
+ <div><label>Chave Pix</label><input id="p_pix" class="in" value="${esc(P.pix||'')}"></div>
+ <div><label>R$ por cadastro</label><input id="p_cad" class="in" type="number" min="0" step="0.01" value="${P.porCadastro||0}"></div>
+ <div><label>R$ por assinante pagante</label><input id="p_ass" class="in" type="number" min="0" step="0.01" value="${P.porAssinante||0}"></div>
+ <div><label>% da receita dos assinantes</label><input id="p_pct" class="in" type="number" min="0" max="100" step="0.1" value="${P.pct||0}"></div>
+ <div><button class="btn" onclick="salvaParc(${e})">${e?'Salvar alterações':'Criar parceiro'}</button></div></div><p id="p_msg" class="msg"></p>
+ <p class="note">Quem se cadastrar com o cupom fica ligado ao parceiro para sempre. "Assinante pagante" conta depois que termina o teste grátis de 7 dias e acontece a primeira cobrança.</p>`}
+async function salvaParc(edit){const m=$('#p_msg'),cod=($('#p_cod').value||'').trim().toUpperCase(),g=id=>$(id).value.trim();m.className='msg';
+ if(!codeOk(cod)){m.className='msg e';m.textContent='Use de 3 a 30 letras, números, _ ou - no cupom.';return}
+ if(!edit&&D.cupons.some(c=>c.id===cod)){m.className='msg e';m.textContent='Já existe um cupom com esse código.';return}
+ const nome=g('#p_nome');if(!nome){m.className='msg e';m.textContent='Digite o nome do parceiro.';return}
+ const n=x=>Math.max(0,Math.round((+String(x).replace(',','.')||0)*100)/100);
+ m.textContent='Salvando…';try{await fsPatch('parceiros/'+cod,{nome,contato:g('#p_ct'),pix:g('#p_pix'),porCadastro:n(g('#p_cad')),porAssinante:n(g('#p_ass')),pct:Math.min(100,n(g('#p_pct')))});if(!edit)await fsPatch('cupons/'+cod,{tipo:'parceiro',ativo:true,nome});else await fsPatch('cupons/'+cod,{nome});closeBox();await load();if(!edit)alertBox('Parceiro criado. O cupom '+cod+' já pode ser usado no app.')}catch(e){m.className='msg e';m.textContent='Não foi possível salvar ('+e.message+').'}}
+function formParc(code){const P=Object.assign({id:code},D.parceiros.find(p=>p.id===code)||{}),c=D.cupons.find(x=>x.id===code)||{};modalBox(`<h2>Editar ${esc(code)}</h2>${parcForm(P)}<div class="row" style="margin-top:10px"><button class="btn g sm" onclick="togCup('${code}',${c.ativo===false});closeBox()">${c.ativo===false?'Reativar cupom':'Pausar cupom (para de aceitar novos cadastros)'}</button></div>`)}
+function detParc(code){const x=parcCalc(code),U=x.U.slice().sort((a,b)=>(b.cupomEm||b.criado)-(a.cupomEm||a.criado)),pays=D.pagamentos.filter(p=>p.codigo===code).sort((a,b)=>(b.em||0)-(a.em||0));
+ modalBox(`<h2>${esc(code)} · ${esc(x.P.nome||'')}</h2><p class="note">${regra(x.P)}${x.P.pix?' · Pix: '+esc(x.P.pix):''}${x.P.contato?' · '+esc(x.P.contato):''}</p>
+ <div class="kpis" style="margin-top:12px">${kpi('Cadastros',x.U.length,'desde o início')}${kpi('Pagantes',x.U.filter(u=>u.pagante).length,'')}${kpi('Comissão total',brl(x.comTot),'')}${kpi('Saldo a pagar',brl(x.saldo),'')}</div>
+ <div class="row" style="justify-content:space-between"><h2 style="font-size:17px;margin:6px 0">Usuários com o cupom</h2><button class="btn g sm" onclick="csvParc('${code}')">Baixar relatório (CSV)</button></div>
+ <div class="tw"><table><thead><tr><th>Conta</th><th>Cadastro com cupom</th><th>Status</th><th>Plano</th><th class="n">Cobranças</th><th class="n">Receita</th></tr></thead><tbody>${U.map(u=>`<tr><td>${esc(u.email)}</td><td>${dt(u.cupomEm||u.criado)}</td><td>${pill(u)}</td><td>${PLANOS[u.plano]?PLANOS[u.plano].n:'—'}</td><td class="n">${u.cobr.length}</td><td class="n">${brl(u.receita)}</td></tr>`).join('')||'<tr><td colspan="6" class="note">Ninguém usou este cupom ainda.</td></tr>'}</tbody></table></div>
+ <h2 style="font-size:17px;margin:18px 0 6px">Pagamentos feitos</h2><table><thead><tr><th>Data</th><th class="n">Valor</th><th>Observação</th><th></th></tr></thead><tbody>${pays.map(p=>`<tr><td>${dt(p.em)}</td><td class="n">${brl(p.valor)}</td><td>${esc(p.obs||'')}</td><td><button class="btn g sm" onclick="delPag('${p.id}','${code}')">Apagar</button></td></tr>`).join('')||'<tr><td colspan="4" class="note">Nenhum pagamento registrado.</td></tr>'}</tbody></table>
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="pagar('${code}')">Registrar pagamento</button><button class="btn g" onclick="closeBox()">Fechar</button></div>`)}
+function csvParc(code){const x=parcCalc(code),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=[['Conta (e-mail parcial)','Cadastro com cupom','Status','Plano','Cobranças','Receita estimada (R$)']].concat(x.U.map(u=>[maskEmail(u.email),dt(u.cupomEm||u.criado),{teste:'Em teste',ativa:'Ativa',cancelada:'Cancelada'}[u.status]||'Sem assinatura',PLANOS[u.plano]?PLANOS[u.plano].n:'',u.cobr.length,u.receita.toFixed(2).replace('.',',')]));rows.push([]);rows.push(['Regra',regra(x.P)]);rows.push(['Comissão total (R$)',x.comTot.toFixed(2).replace('.',',')]);rows.push(['Pago (R$)',x.pago.toFixed(2).replace('.',',')]);rows.push(['Saldo (R$)',x.saldo.toFixed(2).replace('.',',')]);
+ const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`dizgo-parceiro-${code}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function pagar(code){const x=parcCalc(code);modalBox(`<h2>Registrar pagamento · ${esc(code)}</h2><p class="note">Saldo a pagar: <b>${brl(x.saldo)}</b>${x.P.pix?' · Pix: <b>'+esc(x.P.pix)+'</b>':''}. Faça o Pix pelo seu banco e registre aqui para o saldo baixar.</p><div class="form" style="margin-top:10px"><div><label>Valor pago (R$)</label><input id="g_val" class="in" type="number" min="0.01" step="0.01" value="${x.saldo>0?x.saldo.toFixed(2):''}"></div><div><label>Data</label><input id="g_dt" class="in" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div style="grid-column:span 2"><label>Observação</label><input id="g_obs" class="in" placeholder="Ex.: comissão de novembro"></div></div><p id="g_msg" class="msg"></p><div class="row"><button class="btn" onclick="salvaPag('${code}')">Registrar</button><button class="btn g" onclick="closeBox()">Cancelar</button></div>`)}
+async function salvaPag(code){const m=$('#g_msg'),v=Math.round((+$('#g_val').value||0)*100)/100,d=$('#g_dt').value;if(!(v>0)){m.className='msg e';m.textContent='Digite o valor pago.';return}m.className='msg';m.textContent='Salvando…';try{await fsAdd('pagamentos',{codigo:code,valor:v,em:d?new Date(d+'T12:00:00').getTime():Date.now(),obs:$('#g_obs').value.trim().slice(0,120),por:A.email});closeBox();await load();detParc(code)}catch(e){m.className='msg e';m.textContent='Não foi possível registrar ('+e.message+').'}}
+async function delPag(id,code){if(!confirm('Apagar este pagamento registrado? O saldo do parceiro volta a subir.'))return;try{await fsDel('pagamentos/'+id);await load();detParc(code)}catch(e){alertBox('Não foi possível apagar.')}}
+
+/* ----- usuários ----- */
+function vUsr(){const q=V.q.trim().toLowerCase(),U=D.users.filter(u=>!q||(u.email||'').toLowerCase().includes(q)||(u.cupom||'').toLowerCase().includes(q)).sort((a,b)=>b.criado-a.criado);
+ return head('Usuários',`${num(D.users.length)} contas de responsáveis`)+`<div class="card"><div class="row" style="margin-bottom:10px"><input class="in" style="max-width:360px;margin:0" placeholder="Buscar por e-mail ou cupom" value="${esc(V.q)}" oninput="V.q=this.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{render();const i=document.querySelector('main .in');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"><span class="note">${U.length} resultado(s)</span></div><div class="tw"><table><thead><tr><th>E-mail</th><th>Cadastro</th><th>Último uso</th><th>Situação</th><th>Plano</th><th>Cupom</th><th>Cortesia até</th></tr></thead><tbody>${U.slice(0,500).map(u=>`<tr><td>${esc(u.email||'(sem e-mail)')}</td><td>${dt(u.criado)}</td><td>${dt(u.upd||u.alterado)}</td><td>${pill(u)}</td><td>${PLANOS[u.plano]?PLANOS[u.plano].n:'—'}</td><td>${esc(u.cupom||'')}</td><td>${u.cortAtiva?dt(u.cortesiaAte)+(u.cortesiaFam?' (Família)':''):'—'}</td></tr>`).join('')}</tbody></table></div>${U.length>500?'<p class="note">Mostrando os 500 mais recentes. Use a busca.</p>':''}</div>`}
+
+/* ----- caixas ----- */
+function modalBox(h){$('#ov').innerHTML=`<div class="ov" onclick="if(event.target===this)closeBox()"><div class="mdl">${h}</div></div>`}
+function closeBox(){const o=$('#ov');if(o)o.innerHTML=''}
+function alertBox(t){modalBox(`<p style="font-weight:800;font-size:16px">${esc(t)}</p><button class="btn" onclick="closeBox()">Ok</button>`)}
+
+/* ----- login ----- */
+function vLogin(){const m=V.lmode;const t={login:['Painel do administrador','Entrar'],signup:['Primeiro acesso','Criar senha'],reset:['Recuperar senha','Enviar link']}[m];
+ if(V.unver)return `<div class="login"><div class="lcard"><img src="img/logo.png" alt="Dizgo"><h1>Confirme seu e-mail</h1><p class="note">Por segurança, o painel só abre depois que o e-mail <b>${esc(A&&A.email)}</b> for confirmado. Abra o link que enviamos (veja também o spam) e depois toque em "Já confirmei".</p><p class="msg ${V.lok?'o':'e'}">${esc(V.lok||V.lmsg)}</p><button class="btn" style="width:100%" onclick="jaConfirmei()">Já confirmei</button><button class="lnk" onclick="enviaVerif()">Enviar o link de novo</button><br><button class="lnk" onclick="sair()">Sair</button></div></div>`;
+ return `<div class="login"><div class="lcard"><img src="img/logo.png" alt="Dizgo"><h1>${t[0]}</h1><p class="note" style="margin-top:0">Acesso restrito à equipe do Dizgo.</p>
+ <input id="l_em" class="in" type="email" placeholder="E-mail do administrador" autocomplete="username" onkeydown="if(event.key==='Enter')entrar()">
+ ${m!=='reset'?`<input id="l_pw" class="in" type="password" placeholder="${m==='signup'?'Crie uma senha (mín. 6)':'Senha'}" autocomplete="${m==='signup'?'new-password':'current-password'}" onkeydown="if(event.key==='Enter')entrar()">`:''}
+ <p class="msg ${V.lok?'o':'e'}">${esc(V.lok||V.lmsg)}</p><button id="l_bt" class="btn" style="width:100%" onclick="entrar()">${t[1]}</button>
+ <div class="row" style="justify-content:space-between;margin-top:8px">${m==='login'?`<button class="lnk" onclick="lmode('reset')">Esqueci a senha</button><button class="lnk" onclick="lmode('signup')">Primeiro acesso</button>`:`<button class="lnk" onclick="lmode('login')">Voltar para entrar</button>`}</div>
+ <p class="note" style="margin-top:14px"><a href="index.html">← Voltar para o site</a></p></div></div>`}
+function lmode(m){const e=($('#l_em')||{}).value||'';V.lmode=m;V.lmsg='';V.lok='';render();if($('#l_em'))$('#l_em').value=e}
+async function entrar(){const em=(($('#l_em')||{}).value||'').trim().toLowerCase(),pw=($('#l_pw')||{}).value||'',b=$('#l_bt');V.lmsg='';V.lok='';
+ const say=(t,ok)=>{V[ok?'lok':'lmsg']=t;render();if($('#l_em'))$('#l_em').value=em};
+ if(!ADMINS.includes(em))return say('Este e-mail não tem acesso ao painel.');
+ if(b)b.disabled=true;
+ try{if(V.lmode==='reset'){await idt('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email:em});return say('Se existir conta, o link para criar uma senha nova chega em alguns minutos.',true)}
+  if(pw.length<6)return say('A senha precisa ter pelo menos 6 caracteres.');
+  const j=await idt(V.lmode==='signup'?'accounts:signUp':'accounts:signInWithPassword',{email:em,password:pw,returnSecureToken:true});aSet(j,em);
+  if(!(await verified())){V.unver=true;if(V.lmode==='signup')await enviaVerif(true);render();return}
+  V.unver=false;V.lmode='login';D=null;render()}catch(e){say(emsg(e))}}
+async function enviaVerif(quiet){try{await idt('accounts:sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await tok()});V.lok='Enviamos o link de confirmação para '+A.email+'.';V.lmsg=''}catch(e){V.lmsg=emsg(e);V.lok=''}if(!quiet)render()}
+async function jaConfirmei(){try{if(await verified()){V.unver=false;D=null;render()}else{V.lok='';V.lmsg='Ainda não aparece como confirmado. Abra o link do e-mail e tente de novo.';render()}}catch(e){V.lmsg=emsg(e);render()}}
+function sair(){A=null;aSave();D=null;V.unver=false;V.lmode='login';V.lmsg='';V.lok='';render()}
+
+(async()=>{if(A){try{if(!(await verified()))V.unver=true}catch(e){if(e.message!=='NET'){A=null;aSave()}}}render()})();
+</script>
+</body>
+</html>
