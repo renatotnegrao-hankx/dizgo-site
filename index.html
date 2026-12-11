@@ -59,7 +59,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 
 .stage{position:relative;height:540px;display:flex;justify-content:center;align-items:center}
 .phone{position:relative;width:280px;height:540px;background:#0F0D24;border-radius:44px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.35),inset 0 0 0 2px #3a367a;transform:rotate(3deg)}
-.screen{width:100%;height:100%;border-radius:34px;background:#F6F4FF;overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
+.screen{width:100%;height:100%;border-radius:34px;background:#F6F4FF;overflow:hidden}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .s-top{display:flex;justify-content:space-between;padding:20px 16px 8px;font-weight:900;font-size:14px}
 .s-top span{background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 2px 0 #E7E3FA}
 .s-ban{margin:8px 12px;border-radius:20px;padding:14px;background:linear-gradient(135deg,#FF8A2A,#FF5F3A);color:#fff;box-shadow:0 5px 0 #D9531E}
@@ -76,7 +77,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .float{position:absolute;background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;box-shadow:0 18px 40px rgba(20,16,70,.28);font-weight:900;display:flex;align-items:center;gap:10px;animation:bob 4s ease-in-out infinite}
 .float small{display:block;font-weight:700;color:var(--soft);font-size:12px}
 .float .ic{font-size:28px}
-.f1{top:90px;left:-40px}.f2{top:220px;right:-20px;animation-delay:1.2s}.f3{bottom:40px;left:0;animation-delay:2.2s}
+.f1{top:372px;left:-80px}.f2{top:250px;right:-40px;animation-delay:1.2s}.f3{bottom:-6px;left:-60px;animation-delay:2.2s}
 .mascot{position:absolute;right:-30px;bottom:-30px;width:170px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.3))}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .wave{position:absolute;left:0;right:0;bottom:-1px;display:block;width:100%;height:80px}
@@ -271,17 +272,7 @@ footer{background:var(--ink);color:#C9C6D8}
 </div>
 
 <div class="stage" aria-hidden="true">
-<div class="phone"><div class="screen">
-<div class="s-top"><span>🔥 12</span><span>🪙 340</span><span>⚡ 5</span></div>
-<div class="s-ban"><small>⚡ DESAFIO RELÂMPAGO · SEXTA TURBO</small><b>8 perguntas de tudo!</b><div class="bar"><i></i></div><div class="row"><span>5 de 8</span><span>⭐⭐⭐ = 40 🪙</span></div></div>
-<div class="s-path">
-<div class="node done">✓</div>
-<div class="node done" style="margin-left:70px">✓</div>
-<div class="node cur" style="margin-left:20px">⭐</div>
-<div class="node lock" style="margin-left:-60px">🔒</div>
-</div>
-<div class="s-tabs"><span>🏠</span><span>🎯</span><span>🏆</span><span>🦖</span></div>
-</div></div>
+<div class="phone"><div class="screen"><img src="img/tela-inicial.jpg" alt="Tela inicial do app Dizgo" width="520" height="1040"></div></div>
 <div class="float f1"><span class="ic">🔥</span><span>12 dias seguidos<small>Próxima meta: 14 dias</small></span></div>
 <div class="float f2"><span class="ic">💎</span><span>Liga Diamante<small>1º lugar da semana</small></span></div>
 <div class="float f3"><span class="ic">⭐</span><span>+40 moedas<small>3 estrelas no desafio</small></span></div>
