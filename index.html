@@ -90,6 +90,18 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .sj h3{margin:0;font-size:21px;font-weight:800}
 .sj p{margin:2px 0 0;font-size:15px;font-weight:700;color:#625D86}
 
+/* jardim */
+.jzsec{background:linear-gradient(180deg,#FFF1F7 0%,#FFF8FB 100%);padding:96px 0;border-bottom:1px solid #FBCFE8}
+.jzwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.jzimg{position:relative;background:#fff;border-radius:40px;padding:36px;text-align:center;box-shadow:0 14px 0 #FBCFE8}
+.jzimg img{height:260px;width:auto}
+.jzb{position:absolute;width:64px;height:64px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:34px;box-shadow:0 10px 24px rgba(190,24,93,.18);animation:bob 4s ease-in-out infinite}
+.jzb.b1{top:-18px;left:-14px}.jzb.b2{top:40px;right:-20px;animation-delay:1s}.jzb.b3{bottom:30px;left:-22px;animation-delay:2s}.jzb.b4{bottom:-16px;right:30px;animation-delay:3s}
+.jzlist{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.jzlist li{background:#fff;border:2px solid #FBCFE8;border-radius:20px;padding:16px}
+.jzlist b{display:block;font-size:17.5px}.jzlist span{display:block;margin-top:4px;font-weight:600;color:var(--soft);font-size:15px;line-height:1.45}
+@media (max-width:1000px){.jzwrap{grid-template-columns:1fr}.jzimg{max-width:420px;margin:0 auto}}
+@media (max-width:640px){.jzsec{padding:72px 0}.jzlist{grid-template-columns:1fr}.jzimg img{height:200px}}
 /* novidades */
 .news{background:linear-gradient(180deg,#FFF7EC 0%,#FFF 100%);border-top:1px solid #FFE6C7;border-bottom:1px solid #FFE6C7}
 .grid-new{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:52px}
@@ -261,7 +273,7 @@ footer{background:var(--ink);color:#C9C6D8}
 <section class="hero">
 <div class="wrap">
 <div>
-<span class="pill"><i>NOVO</i> Desafio do Dia, Liga e Roleta da Sorte</span>
+<a class="pill" href="#jardim" style="color:#fff;text-decoration:none"><i>NOVO</i> 🧸 Jardim da Infância: para quem ainda não lê</a>
 <h1>Aprender vira <em>aventura</em> todo dia</h1>
 <p class="sub">Lições curtas de 7 matérias, um desafio novo a cada dia e um dinossauro que comemora cada conquista. Do jeito que a escola ensina, com cara de jogo.</p>
 <div class="cta-row">
@@ -289,10 +301,28 @@ footer{background:var(--ink);color:#C9C6D8}
 <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 40 480 40 720 10s480-40 720 0v30H0z" fill="#F6F4FF"/></svg>
 </section>
 
+<section id="jardim" class="jzsec">
+<div class="wrap jzwrap">
+<div class="jzimg rv"><img src="img/ler.png" alt="Dizgo lendo"><span class="jzb b1">🔊</span><span class="jzb b2">🐮</span><span class="jzb b3">🔴</span><span class="jzb b4">3️⃣</span></div>
+<div class="rv">
+<span class="kicker" style="color:#DB2777">Aqui tem Jardim da Infância 🧸</span>
+<h2 class="h2">Você e seu pequeno, aprendendo juntos. <span style="color:#DB2777">Mesmo antes de ele saber ler.</span></h2>
+<p class="lead">No Dizgo, crianças de 3 e 4 anos já podem brincar de aprender. O Dizgo fala cada pergunta em voz alta e as respostas são figuras: é só ouvir e tocar. Um momento gostoso para fazer junto, no colo, todos os dias.</p>
+<ul class="jzlist">
+<li><b>🔊 Tudo é falado</b><span>A pergunta, o "muito bem!" e a resposta certa. Ninguém precisa saber ler.</span></li>
+<li><b>👆 É só tocar na figura</b><span>Bichos, cores, formas, números, emoções e as primeiras letras.</span></li>
+<li><b>👨‍👩‍👧 Feito para fazer junto</b><span>Lições de poucos minutos para pais, avós e irmãos brincarem com os pequenos.</span></li>
+<li><b>🎒 Prepara para a escola</b><span>40 unidades, do primeiro "onde está a vaca?" até contar até 10 e reconhecer letras.</span></li>
+</ul>
+<a class="btn-o" href="https://play.google.com/store/apps/details?id=com.dizgo.app" style="margin-top:26px;background:#EC4899;box-shadow:0 5px 0 #BE185D">Começar com meu pequeno</a>
+</div>
+</div>
+</section>
+
 <section id="novidades" class="sec news">
 <div class="wrap">
 <div class="center rv">
-<span class="kicker">Novidades da versão 3.6</span>
+<span class="kicker">Novidades do Dizgo</span>
 <h2 class="h2">Um motivo novo para voltar todo dia</h2>
 <p class="lead">Criamos desafios e recompensas que deixam a rotina de estudo com cara de jogo, sem perder o foco no que a criança aprende na escola.</p>
 </div>
@@ -534,6 +564,7 @@ footer{background:var(--ink);color:#C9C6D8}
 <div class="center rv"><span class="kicker">Dúvidas</span><h2 class="h2">Perguntas frequentes</h2></div>
 <div class="faq">
 <details class="rv"><summary>Para qual idade é o Dizgo?</summary><p>Do Jardim da infância (3 e 4 anos, para quem ainda não lê) ao 9º ano. Ao começar, você escolhe o ano escolar e o Dizgo mostra o conteúdo certo para essa fase.</p></details>
+<details class="rv"><summary>Meu filho ainda não sabe ler. Ele pode usar?</summary><p>Pode sim! Escolha "Jardim da infância" no ano escolar. O Dizgo fala cada pergunta em voz alta e as respostas são figuras, então seu pequeno só precisa ouvir e tocar. É ótimo para fazer junto com ele.</p></details>
 <details class="rv"><summary>O que é o Desafio do Dia?</summary><p>São 8 perguntas rápidas com um tema diferente a cada dia da semana. A criança ganha até 3 estrelas e moedas, e libera um giro na Roleta da Sorte. Está disponível também no plano grátis.</p></details>
 <details class="rv"><summary>Meu filho aparece com o nome nos rankings?</summary><p>Não. Na Liga semanal e no ranking do Dizgo Mix cada jogador aparece com um apelido de dinossauro. Na Área dos pais você também pode desligar a Liga e o ranking para cada filho.</p></details>
 <details class="rv"><summary>Posso limitar o tempo de uso?</summary><p>Sim. Na Área dos pais você escolhe um limite diário para cada filho, de 15 minutos a 2 horas. Quando o tempo acaba, o Dizgo avisa e só um adulto pode liberar mais 15 minutos.</p></details>
