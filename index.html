@@ -6,7 +6,7 @@
 <title>Dizgo — aprender brincando, todo dia</title>
 <meta name="description" content="Dizgo: app para crianças aprenderem Português, Matemática, Inglês, Espanhol, Ciências, Geografia e História brincando. Desafio do Dia, Liga semanal, Roleta da Sorte e Plano Família.">
 <meta property="og:title" content="Dizgo — aprender brincando, todo dia">
-<meta property="og:description" content="7 matérias, da Educação Infantil ao 9º ano, com desafios diários, liga semanal e plano para até 5 crianças.">
+<meta property="og:description" content="Do Jardim da infância (3 anos) ao 9º ano, com desafios diários, liga semanal e plano para até 5 crianças.">
 <meta property="og:image" content="https://www.dizgo.com.br/img/icone.png">
 <meta name="theme-color" content="#2E2A8C">
 <link rel="icon" href="img/icone.png">
@@ -133,6 +133,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .board .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#9BE07B,#5FD0C4)}
 .c-goal{grid-column:span 6;background:#E8F7EE;border-color:#CDEFD9}
 .c-goal .tag{background:#fff;color:#15803D}
+.c-jz{grid-column:span 7;background:linear-gradient(140deg,#FFF1F7,#FFE4F1);border-color:#FBCFE8}
+.c-jz .tag{background:#fff;color:#BE185D}
+.jzdemo{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}.jzdemo span{width:62px;height:62px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:34px;box-shadow:0 5px 0 #FBCFE8}
+.c-time{grid-column:span 5;background:linear-gradient(160deg,#7C3AED,#4F46E5);color:#fff;border:none}
+.c-time p{color:#E0DBFF}.c-time .tag{background:rgba(255,255,255,.18);color:#fff}
+.tbar{display:flex;align-items:center;gap:12px;margin-top:22px}.tbar i{flex:1;height:16px;border-radius:9px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}.tbar i:after{content:"";position:absolute;inset:0;width:65%;background:linear-gradient(90deg,#34D399,#FACC15);border-radius:9px;animation:tb 5s linear infinite}.tbar b{width:44px;height:44px;border-radius:50%;background:#fff;color:#4F46E5;display:grid;place-items:center;font-size:22px;font-weight:900}
+@keyframes tb{from{width:100%}to{width:0}}
 .chest{display:flex;align-items:center;gap:18px;margin-top:20px}
 .chest .dots{display:flex;gap:8px}
 .chest .dots i{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid #9BE07B;display:grid;place-items:center;font-style:normal;font-size:16px}
@@ -267,7 +274,7 @@ footer{background:var(--ink);color:#C9C6D8}
 <div class="stats">
 <div><b>7</b><span>matérias</span></div>
 <div><b>+1.000</b><span>lições</span></div>
-<div><b>Infantil ao 9º</b><span>ano escolar</span></div>
+<div><b>3 anos ao 9º</b><span>do Jardim ao 9º ano</span></div>
 </div>
 </div>
 
@@ -373,6 +380,20 @@ footer{background:var(--ink);color:#C9C6D8}
 <span class="big">🎁</span>
 </div>
 </div>
+
+<div class="card c-jz rv">
+<span class="tag">NOVO · JARDIM DA INFÂNCIA</span>
+<h3>Para quem ainda não sabe ler</h3>
+<p>Tudo é falado em voz alta e as respostas são figuras. Bichos e seus sons, cores, formas, números, emoções e as primeiras letras, em 40 unidades.</p>
+<div class="jzdemo"><span>🐮</span><span>🔴</span><span>🔺</span><span>3️⃣</span><span>🅰️</span></div>
+</div>
+
+<div class="card c-time rv">
+<span class="tag">NOVO · CONTRA O TEMPO</span>
+<h3>5 segundos por pergunta!</h3>
+<p>10 perguntas rápidas de todas as matérias. Quanto mais rápido, mais pontos. E o Dizgo Mix agora tem cronômetro.</p>
+<div class="tbar"><i></i><b>5</b></div>
+</div>
 </div>
 </div>
 </section>
@@ -381,7 +402,7 @@ footer{background:var(--ink);color:#C9C6D8}
 <div class="wrap">
 <div class="center rv">
 <span class="kicker">Matérias</span>
-<h2 class="h2">7 mundos para explorar</h2>
+<h2 class="h2">8 mundos para explorar</h2>
 <p class="lead">Cada matéria é um mundo com trilhas, seções e muitas lições, no nível certo para o ano escolar da criança.</p>
 </div>
 <div class="subj">
@@ -392,6 +413,7 @@ footer{background:var(--ink);color:#C9C6D8}
 <div class="sj rv"><div class="ic" style="background:#15803D">Ci</div><div><h3>Ciências</h3><p>Corpo, animais e universo</p></div></div>
 <div class="sj rv"><div class="ic" style="background:#0B7F87">Ge</div><div><h3>Geografia</h3><p>Mapas, países e clima</p></div></div>
 <div class="sj rv"><div class="ic" style="background:#9A5A14">Hi</div><div><h3>História</h3><p>Brasil, povos e linha do tempo</p></div></div>
+<div class="sj rv" style="background:#FFF1F7;border-color:#FBCFE8;box-shadow:0 6px 0 #FBCFE8"><div class="ic" style="background:#EC4899">🧸</div><div><h3>Jardim da Infância</h3><p>Tudo falado, para quem não lê</p></div></div>
 <div class="sj rv" style="background:#FFF4E5;border-color:#FFE1BF;box-shadow:0 6px 0 #FFE1BF"><div class="ic" style="background:#FF7A1A">⚡</div><div><h3>Dizgo Mix</h3><p>Tudo misturado, com ranking</p></div></div>
 </div>
 </div>
@@ -401,7 +423,7 @@ footer{background:var(--ink);color:#C9C6D8}
 <div class="wrap">
 <div class="center rv"><span class="kicker">Como funciona</span><h2 class="h2">Três passos e pronto</h2></div>
 <div class="steps">
-<div class="step rv" style="background:#FFF4E5"><span class="num">1</span><img src="img/ler.png" alt=""><h3>Escolha o ano escolar</h3><p>O Dizgo começa no conteúdo certo para a idade, da Educação Infantil ao 9º ano.</p></div>
+<div class="step rv" style="background:#FFF4E5"><span class="num">1</span><img src="img/ler.png" alt=""><h3>Escolha o ano escolar</h3><p>O Dizgo começa no conteúdo certo para a idade, do Jardim da infância ao 9º ano.</p></div>
 <div class="step rv" style="background:#E8F7EE"><span class="num">2</span><img src="img/explorar.png" alt=""><h3>Siga a trilha</h3><p>Lições de poucos minutos, com imagens, mapas, bandeiras, sons e desafios diferentes a cada vez.</p></div>
 <div class="step rv" style="background:#EEF0FF"><span class="num">3</span><img src="img/festa.png" alt=""><h3>Volte amanhã</h3><p>Desafio do Dia, sequência, roleta, liga e medalhas mantêm a vontade de estudar um pouquinho todo dia.</p></div>
 </div>
@@ -435,8 +457,9 @@ footer{background:var(--ink);color:#C9C6D8}
 <li><span class="ok">✓</span><div><b>Sem nome real nos rankings</b><p>Cada jogador tem um apelido de dinossauro sorteado e pode escolher não aparecer.</p></div></li>
 <li><span class="ok">✓</span><div><b>Progresso na nuvem</b><p>Com uma conta Dizgo, a criança continua de onde parou em qualquer celular.</p></div></li>
 <li><span class="ok">✓</span><div><b>Conteúdo do ano escolar</b><p>Trilhas por ano, com revisão do que a criança mais errou na semana.</p></div></li>
-<li><span class="ok">✓</span><div><b>Lições curtas</b><p>De 7 a 12 desafios por lição. Poucos minutos por dia já fazem diferença.</p></div></li>
-<li><span class="ok">✓</span><div><b>Um perfil por filho</b><p>Cada criança com seu progresso, ano escolar e sequência.</p></div></li>
+<li><span class="ok">✓</span><div><b>Tempo de tela por filho</b><p>Escolha quantos minutos por dia cada criança pode usar o Dizgo.</p></div></li>
+<li><span class="ok">✓</span><div><b>Área dos pais protegida</b><p>Compras e ajustes só depois de digitar o ano de nascimento de um adulto.</p></div></li>
+<li><span class="ok">✓</span><div><b>Um perfil por filho</b><p>Até 5 crianças, cada uma com seu progresso, ano escolar e sequência. Vale em todos os celulares da conta.</p></div></li>
 <li><span class="ok">✓</span><div><b>Cancele quando quiser</b><p>A assinatura é gerenciada pela Google Play, sem multa.</p></div></li>
 </ul>
 </div>
@@ -510,10 +533,11 @@ footer{background:var(--ink);color:#C9C6D8}
 <div class="wrap">
 <div class="center rv"><span class="kicker">Dúvidas</span><h2 class="h2">Perguntas frequentes</h2></div>
 <div class="faq">
-<details class="rv"><summary>Para qual idade é o Dizgo?</summary><p>Da Educação Infantil ao 9º ano. Ao começar, você escolhe o ano escolar e o Dizgo mostra o conteúdo certo para essa fase.</p></details>
+<details class="rv"><summary>Para qual idade é o Dizgo?</summary><p>Do Jardim da infância (3 e 4 anos, para quem ainda não lê) ao 9º ano. Ao começar, você escolhe o ano escolar e o Dizgo mostra o conteúdo certo para essa fase.</p></details>
 <details class="rv"><summary>O que é o Desafio do Dia?</summary><p>São 8 perguntas rápidas com um tema diferente a cada dia da semana. A criança ganha até 3 estrelas e moedas, e libera um giro na Roleta da Sorte. Está disponível também no plano grátis.</p></details>
-<details class="rv"><summary>Meu filho aparece com o nome nos rankings?</summary><p>Não. Na Liga semanal e no ranking do Dizgo Mix cada jogador aparece com um apelido de dinossauro, e dá para escolher não aparecer.</p></details>
-<details class="rv"><summary>Como funciona o Plano Família?</summary><p>Uma assinatura libera o Premium para até 5 crianças na mesma conta, cada uma com o seu perfil e progresso. Se você já assina o Individual, pode mudar para o Família e o tempo já pago é descontado.</p></details>
+<details class="rv"><summary>Meu filho aparece com o nome nos rankings?</summary><p>Não. Na Liga semanal e no ranking do Dizgo Mix cada jogador aparece com um apelido de dinossauro. Na Área dos pais você também pode desligar a Liga e o ranking para cada filho.</p></details>
+<details class="rv"><summary>Posso limitar o tempo de uso?</summary><p>Sim. Na Área dos pais você escolhe um limite diário para cada filho, de 15 minutos a 2 horas. Quando o tempo acaba, o Dizgo avisa e só um adulto pode liberar mais 15 minutos.</p></details>
+<details class="rv"><summary>Como funciona o Plano Família?</summary><p>Uma assinatura libera o Premium para até 5 crianças na mesma conta, cada uma com o seu perfil e progresso, em todos os celulares em que você entrar com o mesmo e-mail. Se você já assina o Individual, pode mudar para o Família e o tempo já pago é descontado.</p></details>
 <details class="rv"><summary>Como cancelo a assinatura?</summary><p>Pelo próprio Google Play: Perfil › Pagamentos e assinaturas › Assinaturas › Dizgo › Cancelar. Sem multa. Se cancelar durante o teste grátis, nada é cobrado.</p></details>
 </div>
 </div>
