@@ -252,11 +252,21 @@ footer{background:var(--ink);color:#C9C6D8}
  .float{transform:scale(.9)}.f1{left:-4px}.f2{right:-6px}
  .mascot{width:120px;right:-6px}
 }
+.gpbar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,#16A34A,#059669);color:#fff;text-decoration:none;padding:9px 16px;font-weight:800;font-size:16px;text-align:center}
+.gpbar:hover{filter:brightness(1.06)}
+.gpbar .gpb{display:inline-flex;align-items:center;gap:8px;background:#111827;color:#fff;border-radius:12px;padding:6px 14px 6px 10px;box-shadow:0 3px 0 rgba(0,0,0,.25);white-space:nowrap}
+.gpbar .gpb small{display:block;font-size:10px;font-weight:700;color:#C9C6D8;line-height:1}
+.gpbar .gpb b{display:block;font-size:15px;font-weight:900;line-height:1.1}
+@media(max-width:560px){.gpbar{font-size:14px;gap:8px;padding:8px 10px}}
 </style>
 </head>
 <body>
 
 <header>
+<a class="gpbar" href="https://play.google.com/store/apps/details?id=com.dizgo.app" target="_blank" rel="noopener">
+<span>📲 O Dizgo já está na Google Play! Baixe o app agora</span>
+<span class="gpb"><svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.5 15 14 2 26.5Z" fill="#34D399"/><path d="M2 1.5 19.5 11.4 15 14Z" fill="#60A5FA"/><path d="M2 26.5 15 14l4.5 2.6Z" fill="#F87171"/><path d="M19.5 11.4 24 14l-4.5 2.6L15 14Z" fill="#FBBF24"/></svg><span><small>Disponível no</small><b>Google Play</b></span></span>
+</a>
 <div class="wrap top">
 <a href="#"><img src="img/logo.png" alt="Dizgo" style="height:69px;width:auto;display:block"></a>
 <nav>
